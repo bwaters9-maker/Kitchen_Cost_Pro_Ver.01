@@ -1,0 +1,152 @@
+{
+  "name": "PurchaseOrder",
+  "type": "object",
+  "properties": {
+    "po_number": {
+      "type": "string",
+      "description": "Unique PO number (auto-generated)"
+    },
+    "vendor_id": {
+      "type": "string",
+      "description": "Reference to Vendor entity"
+    },
+    "vendor_name": {
+      "type": "string",
+      "description": "Cached vendor name"
+    },
+    "order_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date order was created"
+    },
+    "expected_delivery_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Expected delivery date"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Items ordered",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient_id": {
+            "type": "string"
+          },
+          "ingredient_name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "restock",
+              "par_level",
+              "trend_increase",
+              "special_event"
+            ],
+            "description": "Reason for this order"
+          }
+        }
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Subtotal before taxes"
+    },
+    "tax": {
+      "type": "number",
+      "description": "Estimated tax"
+    },
+    "total": {
+      "type": "number",
+      "description": "Total order amount"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "confirmed",
+        "shipped",
+        "received",
+        "cancelled"
+      ],
+      "default": "draft",
+      "description": "PO status"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Special instructions or notes"
+    },
+    "automated": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this was auto-generated from trend analysis"
+    }
+  },
+  "required": [
+    "vendor_id",
+    "vendor_name",
+    "order_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

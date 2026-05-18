@@ -1,0 +1,204 @@
+{
+  "name": "Ingredient",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the ingredient"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "produce",
+        "protein",
+        "dairy",
+        "dry_goods",
+        "spices",
+        "oils_fats",
+        "sauces",
+        "beverages",
+        "frozen",
+        "bakery",
+        "other"
+      ],
+      "description": "Ingredient category"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "Supplier/vendor name"
+    },
+    "sku": {
+      "type": "string",
+      "description": "SKU or product code"
+    },
+    "purchase_unit": {
+      "type": "string",
+      "enum": [
+        "lb",
+        "kg",
+        "oz",
+        "g",
+        "case",
+        "each",
+        "gallon",
+        "liter",
+        "bunch",
+        "bag"
+      ],
+      "description": "Unit as purchased"
+    },
+    "purchase_quantity": {
+      "type": "number",
+      "description": "Quantity per purchase"
+    },
+    "purchase_cost": {
+      "type": "number",
+      "description": "Cost per purchase"
+    },
+    "yield_percent": {
+      "type": "number",
+      "description": "Yield percentage (0-100)"
+    },
+    "usable_unit": {
+      "type": "string",
+      "enum": [
+        "g",
+        "oz",
+        "ml",
+        "each",
+        "lb",
+        "kg",
+        "cup",
+        "tbsp",
+        "tsp",
+        "liter"
+      ],
+      "description": "Unit used in recipes"
+    },
+    "cost_per_usable_unit": {
+      "type": "number",
+      "description": "Auto-calculated cost per usable unit"
+    },
+    "price_trend": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "steady",
+        "rising",
+        "falling"
+      ],
+      "description": "Current market price trend from latest cost analysis"
+    },
+    "price_trend_note": {
+      "type": "string",
+      "description": "Short note explaining the price trend"
+    },
+    "allergens": {
+      "type": "array",
+      "description": "Common allergens present in this ingredient",
+      "items": {
+        "type": "string",
+        "enum": [
+          "gluten",
+          "dairy",
+          "eggs",
+          "fish",
+          "shellfish",
+          "tree_nuts",
+          "peanuts",
+          "soy",
+          "sesame",
+          "wheat",
+          "sulfites"
+        ]
+      }
+    },
+    "calories_per_100g": {
+      "type": "number",
+      "description": "Calories per 100g"
+    },
+    "protein_per_100g": {
+      "type": "number",
+      "description": "Protein (g) per 100g"
+    },
+    "carbs_per_100g": {
+      "type": "number",
+      "description": "Carbohydrates (g) per 100g"
+    },
+    "fat_per_100g": {
+      "type": "number",
+      "description": "Fat (g) per 100g"
+    },
+    "fiber_per_100g": {
+      "type": "number",
+      "description": "Dietary fiber (g) per 100g"
+    },
+    "sodium_per_100g": {
+      "type": "number",
+      "description": "Sodium (mg) per 100g"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Soft delete flag"
+    }
+  },
+  "required": [
+    "name",
+    "purchase_unit",
+    "purchase_cost"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

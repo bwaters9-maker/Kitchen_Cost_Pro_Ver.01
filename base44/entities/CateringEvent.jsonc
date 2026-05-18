@@ -1,0 +1,296 @@
+{
+  "name": "CateringEvent",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Event name or occasion title"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Reference to CateringClient entity"
+    },
+    "client_name": {
+      "type": "string",
+      "description": "Cached client name for display"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the catering event"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "End date for multi-day events"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Event start time (e.g. 6:00 PM)"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Event end time (e.g. 10:00 PM)"
+    },
+    "guest_count": {
+      "type": "number",
+      "description": "Number of guests"
+    },
+    "location": {
+      "type": "string",
+      "description": "Event location/venue"
+    },
+    "venue_notes": {
+      "type": "string",
+      "description": "Venue-specific notes (kitchen access, equipment, parking)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "inquiry",
+        "proposal_sent",
+        "confirmed",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "inquiry",
+      "description": "Event lifecycle status"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "wedding",
+        "corporate",
+        "birthday",
+        "holiday_party",
+        "funeral",
+        "cocktail_party",
+        "fundraiser",
+        "private_dinner",
+        "other"
+      ],
+      "description": "Type of event"
+    },
+    "service_style": {
+      "type": "string",
+      "enum": [
+        "plated",
+        "buffet",
+        "family_style",
+        "cocktail_stations",
+        "food_trucks",
+        "mixed"
+      ],
+      "description": "How food will be served"
+    },
+    "items": {
+      "type": "array",
+      "description": "Recipes and portion counts for this event",
+      "items": {
+        "type": "object",
+        "properties": {
+          "recipe_id": {
+            "type": "string"
+          },
+          "recipe_name": {
+            "type": "string"
+          },
+          "portions": {
+            "type": "number"
+          },
+          "station": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "course": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "staff": {
+      "type": "array",
+      "description": "Staff assigned to this event",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "hourly_rate": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "dietary_notes": {
+      "type": "string",
+      "description": "Dietary restrictions and allergen requirements"
+    },
+    "allergen_flags": {
+      "type": "array",
+      "description": "Specific allergens to avoid for this event",
+      "items": {
+        "type": "string",
+        "enum": [
+          "gluten",
+          "dairy",
+          "eggs",
+          "fish",
+          "shellfish",
+          "tree_nuts",
+          "peanuts",
+          "soy",
+          "sesame"
+        ]
+      }
+    },
+    "food_cost_total": {
+      "type": "number",
+      "description": "Total estimated food cost"
+    },
+    "labor_cost_total": {
+      "type": "number",
+      "description": "Total estimated labor cost"
+    },
+    "rental_cost": {
+      "type": "number",
+      "description": "Equipment/rental costs"
+    },
+    "other_costs": {
+      "type": "number",
+      "description": "Miscellaneous costs"
+    },
+    "quote_total": {
+      "type": "number",
+      "description": "Total quoted price to client"
+    },
+    "deposit_amount": {
+      "type": "number",
+      "description": "Deposit amount required"
+    },
+    "deposit_paid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether deposit has been received"
+    },
+    "deposit_paid_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "balance_due": {
+      "type": "number",
+      "description": "Remaining balance owed by client"
+    },
+    "balance_paid": {
+      "type": "boolean",
+      "default": false
+    },
+    "balance_paid_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "check",
+        "credit_card",
+        "bank_transfer",
+        "other"
+      ]
+    },
+    "contract_signed": {
+      "type": "boolean",
+      "default": false
+    },
+    "contract_signed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string",
+      "description": "General internal notes"
+    },
+    "client_facing_notes": {
+      "type": "string",
+      "description": "Notes to include on proposal/invoice"
+    },
+    "timeline": {
+      "type": "array",
+      "description": "Day-of event timeline",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "event_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

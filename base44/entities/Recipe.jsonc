@@ -1,0 +1,210 @@
+{
+  "name": "Recipe",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Recipe name"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "appetizer",
+        "entree",
+        "side",
+        "dessert",
+        "sauce",
+        "prep",
+        "beverage",
+        "bread",
+        "other"
+      ],
+      "description": "Recipe category"
+    },
+    "station": {
+      "type": "string",
+      "description": "Kitchen station (grill, saut\u00e9, pastry, etc.)"
+    },
+    "yield_quantity": {
+      "type": "number",
+      "description": "Number of portions/servings"
+    },
+    "yield_unit": {
+      "type": "string",
+      "description": "Yield unit (portions, servings, liters, etc.)"
+    },
+    "menu_price": {
+      "type": "number",
+      "description": "Menu selling price"
+    },
+    "target_food_cost_percent": {
+      "type": "number",
+      "description": "Target food cost percentage"
+    },
+    "ingredients": {
+      "type": "array",
+      "description": "Recipe ingredient lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient_id": {
+            "type": "string"
+          },
+          "ingredient_name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "line_cost": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "description": "Step-by-step instructions",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "number"
+          },
+          "instruction": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Chef's notes"
+    },
+    "prep_time_minutes": {
+      "type": "number",
+      "description": "Prep time in minutes"
+    },
+    "cook_time_minutes": {
+      "type": "number",
+      "description": "Cook time in minutes"
+    },
+    "total_cost": {
+      "type": "number",
+      "description": "Auto-calculated total recipe cost"
+    },
+    "cost_per_portion": {
+      "type": "number",
+      "description": "Auto-calculated cost per portion"
+    },
+    "food_cost_percent": {
+      "type": "number",
+      "description": "Auto-calculated food cost percentage"
+    },
+    "suggested_price": {
+      "type": "number",
+      "description": "Suggested menu price based on target food cost"
+    },
+    "trend_status": {
+      "type": "string",
+      "enum": [
+        "hot",
+        "trending",
+        "stable",
+        "declining",
+        "unknown"
+      ],
+      "description": "Current trend status from latest analysis"
+    },
+    "trend_insight": {
+      "type": "string",
+      "description": "Short AI-generated insight about this recipe's trend alignment"
+    },
+    "trend_score": {
+      "type": "number",
+      "description": "Trend score 1-10 from latest analysis"
+    },
+    "trend_updated": {
+      "type": "string",
+      "format": "date",
+      "description": "Date trend data was last updated"
+    },
+    "price_status": {
+      "type": "string",
+      "enum": [
+        "underpriced",
+        "fair",
+        "overpriced"
+      ],
+      "description": "Pricing health from latest cost analysis"
+    },
+    "price_note": {
+      "type": "string",
+      "description": "Short note on pricing from latest analysis"
+    },
+    "recommended_price": {
+      "type": "number",
+      "description": "AI-suggested menu price from latest analysis"
+    },
+    "share_token": {
+      "type": "string",
+      "description": "Unique token for shareable read-only link"
+    },
+    "version_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending",
+        "live"
+      ],
+      "default": "draft",
+      "description": "Version status for menu publication"
+    },
+    "workspace_type": {
+      "type": "string",
+      "enum": [
+        "new",
+        "rework"
+      ],
+      "description": "Whether this recipe is a new development or a rework of an existing dish"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Soft delete flag"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

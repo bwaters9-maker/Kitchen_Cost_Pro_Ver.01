@@ -1,0 +1,34 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "user"
+      ],
+      "default": "user",
+      "description": "User role"
+    },
+    "title": {
+      "type": "string",
+      "description": "Professional title (e.g., Executive Chef, Head Cook)"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Professional biography or culinary background"
+    },
+    "headshot_url": {
+      "type": "string",
+      "description": "URL to profile photo"
+    },
+    "credentials": {
+      "type": "array",
+      "description": "Culinary credentials, certifications, awards",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

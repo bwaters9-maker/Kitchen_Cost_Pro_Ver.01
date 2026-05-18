@@ -1,0 +1,132 @@
+{
+  "name": "TrainingModule",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Module title (e.g., 'Classical B\u00e9chamel: Consistency & Technique')"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description of what the module covers"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "knife_skills",
+        "mother_sauces",
+        "braising",
+        "plating",
+        "mise_en_place",
+        "stock_making",
+        "pastry",
+        "menu_specific",
+        "safety",
+        "other"
+      ],
+      "description": "Training category"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "default": "intermediate",
+      "description": "Difficulty level"
+    },
+    "target_roles": {
+      "type": "array",
+      "description": "Staff roles this module is designed for",
+      "items": {
+        "type": "string",
+        "enum": [
+          "prep_cook",
+          "line_cook",
+          "sous_chef",
+          "chef",
+          "all"
+        ]
+      }
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Estimated time to complete the module"
+    },
+    "content": {
+      "type": "string",
+      "description": "Rich text content (markdown) with instructions, tips, and key points"
+    },
+    "key_points": {
+      "type": "array",
+      "description": "Bullet-point summary of critical takeaways",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_recipes": {
+      "type": "array",
+      "description": "Recipe IDs this module applies to",
+      "items": {
+        "type": "string"
+      }
+    },
+    "video_url": {
+      "type": "string",
+      "description": "Optional video URL demonstrating the technique"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Optional hero image for the module"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this module is currently active and visible"
+    },
+    "created_by_chef": {
+      "type": "string",
+      "description": "Name of the chef/instructor who created this module"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

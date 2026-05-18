@@ -1,0 +1,105 @@
+{
+  "name": "Vendor",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Vendor/supplier company name"
+    },
+    "contact_name": {
+      "type": "string",
+      "description": "Primary contact person"
+    },
+    "email": {
+      "type": "string",
+      "description": "Contact email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Contact phone number"
+    },
+    "address": {
+      "type": "string",
+      "description": "Physical or mailing address"
+    },
+    "website": {
+      "type": "string",
+      "description": "Vendor website URL"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "produce",
+        "protein",
+        "dairy",
+        "dry_goods",
+        "beverage",
+        "bakery",
+        "general",
+        "other"
+      ],
+      "description": "Primary supply category"
+    },
+    "delivery_days": {
+      "type": "string",
+      "description": "Delivery schedule (e.g. Mon, Wed, Fri)"
+    },
+    "minimum_order": {
+      "type": "number",
+      "description": "Minimum order amount in dollars"
+    },
+    "payment_terms": {
+      "type": "string",
+      "description": "Payment terms (e.g. Net 30, COD)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Soft delete flag"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

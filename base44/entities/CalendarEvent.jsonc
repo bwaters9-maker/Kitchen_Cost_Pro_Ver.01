@@ -1,0 +1,94 @@
+{
+  "name": "CalendarEvent",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Event title"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Event date"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "holiday",
+        "special_event",
+        "feature_idea",
+        "deadline",
+        "other"
+      ],
+      "default": "special_event",
+      "description": "Type of event"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes, ideas, or menu planning details for this event"
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "red",
+        "orange",
+        "green",
+        "blue",
+        "purple",
+        "gold"
+      ],
+      "default": "blue",
+      "description": "Color label for the event"
+    },
+    "is_holiday": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is a recognized holiday"
+    }
+  },
+  "required": [
+    "title",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

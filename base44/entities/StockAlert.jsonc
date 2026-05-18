@@ -1,0 +1,113 @@
+{
+  "name": "StockAlert",
+  "type": "object",
+  "properties": {
+    "ingredient_id": {
+      "type": "string",
+      "description": "Reference to Ingredient entity"
+    },
+    "ingredient_name": {
+      "type": "string",
+      "description": "Cached ingredient name"
+    },
+    "current_stock": {
+      "type": "number",
+      "description": "Current stock level"
+    },
+    "reorder_point": {
+      "type": "number",
+      "description": "Stock level that triggers alert"
+    },
+    "par_level": {
+      "type": "number",
+      "description": "Ideal stock level to maintain"
+    },
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "low_stock",
+        "critical",
+        "overstock"
+      ],
+      "description": "Type of alert"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "acknowledged",
+        "resolved"
+      ],
+      "default": "active",
+      "description": "Alert status"
+    },
+    "acknowledged_by": {
+      "type": "string",
+      "description": "Email of person who acknowledged alert"
+    },
+    "acknowledged_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When alert was acknowledged"
+    },
+    "resolution_notes": {
+      "type": "string",
+      "description": "Notes on how alert was resolved"
+    }
+  },
+  "required": [
+    "ingredient_id",
+    "ingredient_name",
+    "current_stock",
+    "reorder_point",
+    "alert_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

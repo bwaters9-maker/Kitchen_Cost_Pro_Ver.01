@@ -1,0 +1,165 @@
+{
+  "name": "KitchenTask",
+  "type": "object",
+  "properties": {
+    "task_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the task is scheduled"
+    },
+    "station": {
+      "type": "string",
+      "description": "Kitchen station (grill, saut\u00e9, garde manger, pastry, etc.)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Task title (e.g., 'Prep brunoise mirepoix for stock')"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed task instructions"
+    },
+    "assigned_to_staff_id": {
+      "type": "string",
+      "description": "Reference to StaffMember entity"
+    },
+    "assigned_to_name": {
+      "type": "string",
+      "description": "Cached staff member name"
+    },
+    "assigned_to_role": {
+      "type": "string",
+      "description": "Cached staff role"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ],
+      "default": "medium",
+      "description": "Task priority"
+    },
+    "related_recipe_id": {
+      "type": "string",
+      "description": "Reference to Recipe entity if applicable"
+    },
+    "related_recipe_name": {
+      "type": "string",
+      "description": "Cached recipe name"
+    },
+    "training_module_id": {
+      "type": "string",
+      "description": "Reference to TrainingModule that relates to this task (e.g., knife skills module for prep work)"
+    },
+    "time_estimate_minutes": {
+      "type": "number",
+      "description": "Estimated time to complete"
+    },
+    "required_tools": {
+      "type": "array",
+      "description": "Tools needed for this task",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_standards": {
+      "type": "array",
+      "description": "Specific quality/execution standards to meet",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "assigned",
+        "in_progress",
+        "completed",
+        "on_hold",
+        "cancelled"
+      ],
+      "default": "assigned",
+      "description": "Current task status"
+    },
+    "completed_by": {
+      "type": "string",
+      "description": "Email of who completed the task (if completed)"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when task was marked complete"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes or adjustments made during execution"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this task repeats daily/weekly"
+    },
+    "recurrence_pattern": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "description": "If recurring, the pattern"
+    }
+  },
+  "required": [
+    "task_date",
+    "station",
+    "title",
+    "assigned_to_staff_id",
+    "assigned_to_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

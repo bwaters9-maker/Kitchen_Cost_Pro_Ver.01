@@ -1,0 +1,96 @@
+{
+  "name": "ProductionRun",
+  "type": "object",
+  "properties": {
+    "recipe_id": {
+      "type": "string",
+      "description": "Reference to Recipe entity"
+    },
+    "recipe_name": {
+      "type": "string",
+      "description": "Cached recipe name"
+    },
+    "portions": {
+      "type": "number",
+      "description": "Number of portions to produce"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date this production is scheduled"
+    },
+    "station": {
+      "type": "string",
+      "description": "Kitchen station (copied from recipe)"
+    },
+    "assignee": {
+      "type": "string",
+      "description": "Name of the person assigned to this task"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional prep notes"
+    },
+    "is_complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this production run has been completed"
+    }
+  },
+  "required": [
+    "recipe_id",
+    "recipe_name",
+    "portions",
+    "scheduled_date"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

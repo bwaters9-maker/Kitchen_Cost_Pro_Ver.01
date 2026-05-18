@@ -1,0 +1,160 @@
+{
+  "name": "TrendReport",
+  "type": "object",
+  "properties": {
+    "report_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date this report was generated"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Overall trend summary narrative"
+    },
+    "hot_trends": {
+      "type": "array",
+      "description": "Top trending food concepts right now",
+      "items": {
+        "type": "string"
+      }
+    },
+    "declining_trends": {
+      "type": "array",
+      "description": "Food concepts that are fading",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recipe_scores": {
+      "type": "array",
+      "description": "Per-recipe trend scores",
+      "items": {
+        "type": "object",
+        "properties": {
+          "recipe_id": {
+            "type": "string"
+          },
+          "recipe_name": {
+            "type": "string"
+          },
+          "trend_status": {
+            "type": "string"
+          },
+          "trend_insight": {
+            "type": "string"
+          },
+          "trend_score": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "new_menu_suggestions": {
+      "type": "array",
+      "description": "Suggested new dishes to consider adding",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cost_summary": {
+      "type": "string",
+      "description": "Overall cost & pricing environment summary"
+    },
+    "menu_pricing_analysis": {
+      "type": "array",
+      "description": "Per-recipe pricing health analysis",
+      "items": {
+        "type": "object",
+        "properties": {
+          "recipe_name": {
+            "type": "string"
+          },
+          "current_price": {
+            "type": "number"
+          },
+          "food_cost_percent": {
+            "type": "number"
+          },
+          "price_status": {
+            "type": "string"
+          },
+          "price_note": {
+            "type": "string"
+          },
+          "recommended_price": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "ingredient_price_trends": {
+      "type": "array",
+      "description": "Market price trends for key ingredient categories",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient_name": {
+            "type": "string"
+          },
+          "price_trend": {
+            "type": "string"
+          },
+          "price_note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cost_watch_alerts": {
+      "type": "array",
+      "description": "Ingredients or dishes that need immediate pricing attention",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "report_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

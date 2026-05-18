@@ -1,0 +1,117 @@
+{
+  "name": "StaffShift",
+  "type": "object",
+  "properties": {
+    "staff_id": {
+      "type": "string",
+      "description": "Reference to StaffMember entity"
+    },
+    "staff_name": {
+      "type": "string",
+      "description": "Cached staff member name"
+    },
+    "staff_role": {
+      "type": "string",
+      "description": "Cached staff member role"
+    },
+    "shift_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the shift"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Shift start time (e.g. 09:00)"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Shift end time (e.g. 17:00)"
+    },
+    "shift_type": {
+      "type": "string",
+      "enum": [
+        "restaurant",
+        "catering"
+      ],
+      "default": "restaurant",
+      "description": "Whether this shift is for restaurant or catering"
+    },
+    "catering_event_id": {
+      "type": "string",
+      "description": "If catering shift, reference to CateringEvent"
+    },
+    "catering_event_name": {
+      "type": "string",
+      "description": "Cached catering event name"
+    },
+    "position": {
+      "type": "string",
+      "description": "Position/station for this specific shift"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Shift-specific notes"
+    },
+    "hourly_rate": {
+      "type": "number",
+      "description": "Pay rate for this shift"
+    }
+  },
+  "required": [
+    "staff_id",
+    "staff_name",
+    "shift_date",
+    "start_time",
+    "end_time"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

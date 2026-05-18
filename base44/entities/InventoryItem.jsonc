@@ -1,0 +1,101 @@
+{
+  "name": "InventoryItem",
+  "type": "object",
+  "properties": {
+    "ingredient_id": {
+      "type": "string",
+      "description": "Reference to Ingredient entity"
+    },
+    "ingredient_name": {
+      "type": "string",
+      "description": "Cached ingredient name for display"
+    },
+    "current_stock": {
+      "type": "number",
+      "description": "Current quantity on hand"
+    },
+    "stock_unit": {
+      "type": "string",
+      "description": "Unit for stock quantity"
+    },
+    "reorder_point": {
+      "type": "number",
+      "description": "Quantity at which to reorder"
+    },
+    "reorder_quantity": {
+      "type": "number",
+      "description": "Suggested quantity to order"
+    },
+    "par_level": {
+      "type": "number",
+      "description": "Ideal stock level to maintain"
+    },
+    "location": {
+      "type": "string",
+      "description": "Storage location (e.g. Walk-in, Dry Storage, Freezer)"
+    },
+    "last_counted": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of last physical count"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "ingredient_id",
+    "ingredient_name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
